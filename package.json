@@ -1,0 +1,18 @@
+{
+  "name": "a2a-security-guardrails",
+  "version": "0.1.2",
+  "private": true,
+  "license": "MIT",
+  "description": "Runtime security guardrails for A2A and agent workflows",
+  "workspaces": [
+    "security-engine",
+    "sdk/node",
+    "sdk/a2a-node"
+  ],
+  "scripts": {
+    "test:engine": "npm --prefix security-engine run test:all",
+    "test:node": "npm --prefix sdk/node run test",
+    "test:a2a": "npm --prefix sdk/a2a-node run test",
+    "test": "npm run test:engine && npm run test:node && npm run test:a2a"
+  }
+}

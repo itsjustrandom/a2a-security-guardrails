@@ -1,0 +1,28 @@
+{
+  "name": "@a2a-security/a2a-node",
+  "version": "0.1.2",
+  "license": "MIT",
+  "description": "A2A protocol adapter for A2A Security Guardrails",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "publish",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "main": "publish/index.js",
+  "dependencies": {
+    "@a2a-security/node": "0.1.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.2"
+  },
+  "scripts": {
+    "build": "npm --prefix ../node run build",
+    "build:publish": "node scripts/build-publish.js",
+    "prepack": "npm run build:publish",
+    "test": "node tests/a2a-adapter.runtime.test.js"
+  }
+}

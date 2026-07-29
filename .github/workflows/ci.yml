@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install workspace dependencies
+        run: npm install
+
+      - name: Run engine full test matrix
+        run: npm --prefix security-engine run test:all
+
+      - name: Run node sdk tests
+        run: npm --prefix sdk/node run test
+
+      - name: Run A2A adapter tests
+        run: npm --prefix sdk/a2a-node run test
