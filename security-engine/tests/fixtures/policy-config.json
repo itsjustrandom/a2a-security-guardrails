@@ -1,0 +1,15 @@
+{
+  "rules": {
+    "promptInjection": {
+      "blockThreshold": 0.95,
+      "requireApprovalThreshold": 0.5,
+      "confidenceBlockThreshold": 0.95
+    },
+    "tokenUsage": {
+      "blockThreshold": 0.98,
+      "requireApprovalThreshold": 0.8,
+      "modifyThreshold": 0.45,
+      "confidenceBlockThreshold": 0.95
+    }
+  }
+}

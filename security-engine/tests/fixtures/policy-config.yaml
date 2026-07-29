@@ -1,0 +1,10 @@
+rules:
+  promptInjection:
+    blockThreshold: 0.99
+    requireApprovalThreshold: 0.55
+    confidenceBlockThreshold: 0.99
+  tokenUsage:
+    blockThreshold: 0.99
+    requireApprovalThreshold: 0.82
+    modifyThreshold: 0.5
+    confidenceBlockThreshold: 0.99
