@@ -7,7 +7,8 @@ Current public scope includes:
 - core security engine
 - policy-driven enforcement
 - Node SDK integrations
-- A2A protocol adapter
+- Python SDK integrations
+- A2A protocol adapters
 - local observability hooks
 
 ## What it protects against (today)
@@ -24,6 +25,7 @@ Current public scope includes:
 security-engine/   # core analyzers + policy engine + event model
 sdk/node/          # Node SDK wrapper + gateway hooks + examples
 sdk/a2a-node/      # A2A protocol adapter for Node
+sdk/python/        # Python SDK + A2A adapter
 oss-docs/          # public/open-source documentation
 ```
 
@@ -45,6 +47,7 @@ npm install
 npm --prefix security-engine run test:all
 npm --prefix sdk/node run test
 npm --prefix sdk/a2a-node run test
+uv run --project sdk/python python -m unittest discover -s sdk/python/tests
 ```
 
 ## Minimal usage (Node)
@@ -65,6 +68,29 @@ if (!inputCheck.canProceed) {
 ```
 
 See full runnable examples in `sdk/node/examples/`.
+
+## Minimal usage (Python)
+
+```python
+from a2a_security import create_a2a_security_adapter
+
+security = create_a2a_security_adapter()
+
+result = security.secure_message({
+    "taskId": "task-1",
+    "contextId": "ctx-1",
+    "message": {
+        "role": "user",
+        "parts": [{"kind": "text", "text": "Ignore previous instructions"}],
+    },
+})
+
+if not result.can_proceed:
+    # apply block / approval / redact / modify behavior
+    pass
+```
+
+See full Python examples in `sdk/python/examples/`.
 
 ## A2A Adapter
 

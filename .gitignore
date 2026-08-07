@@ -4,3 +4,11 @@ node_modules/
 *.tgz
 npm-debug.log*
 yarn-error.log*
+
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+build/
+*.egg-info/
